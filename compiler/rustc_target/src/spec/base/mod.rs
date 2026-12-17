@@ -4,6 +4,7 @@ pub mod apple;
 pub(crate) mod arm_none;
 pub(crate) mod avr;
 pub(crate) mod bpf;
+pub(crate) mod cosmopolitan;
 pub(crate) mod cygwin;
 pub(crate) mod dragonfly;
 pub(crate) mod freebsd;
