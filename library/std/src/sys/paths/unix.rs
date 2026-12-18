@@ -405,6 +405,23 @@ pub fn current_exe() -> io::Result<PathBuf> {
     if !path.is_absolute() { getcwd().map(|cwd| cwd.join(path)) } else { Ok(path) }
 }
 
+#[cfg(target_os = "cosmopolitan")]
+pub fn current_exe() -> io::Result<PathBuf> {
+    use crate::os::unix::ffi::OsStrExt;
+
+    let c_name = unsafe {
+        let ptr = libc::GetProgramExecutableName();
+        if ptr.is_null() {
+            return Err(io::const_error!(
+                io::ErrorKind::NotFound,
+                "an executable path was not found"
+            ));
+        }
+        CStr::from_ptr(ptr)
+    };
+    Ok(OsStr::from_bytes(c_name.to_bytes()).into())
+}
+
 #[cfg(target_vendor = "apple")]
 fn darwin_temp_dir() -> PathBuf {
     crate::sys::pal::conf::confstr(libc::_CS_DARWIN_USER_TEMP_DIR, Some(64))

@@ -567,7 +567,8 @@ impl FileAttr {
     target_os = "aix",
     target_os = "wasi",
     target_os = "web",
-    target_os = "l4re"
+    target_os = "l4re",
+    target_os = "cosmopolitan",
 )))]
 impl FileAttr {
     #[cfg(not(any(
@@ -698,7 +699,8 @@ impl FileAttr {
     target_os = "qnx",
     target_os = "wasi",
     target_os = "web",
-    target_os = "l4re"
+    target_os = "l4re",
+    target_os = "cosmopolitan",
 ))]
 impl FileAttr {
     pub fn modified(&self) -> io::Result<SystemTime> {

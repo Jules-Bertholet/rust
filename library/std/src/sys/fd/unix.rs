@@ -573,6 +573,7 @@ impl FileDesc {
         target_os = "qnx",
         target_os = "wasi",
         target_os = "web",
+        target_os = "cosmopolitan",
     )))]
     pub fn set_cloexec(&self) -> io::Result<()> {
         unsafe {
@@ -599,6 +600,7 @@ impl FileDesc {
         target_os = "qnx",
         target_os = "wasi",
         target_os = "web",
+        target_os = "cosmopolitan",
     ))]
     pub fn set_cloexec(&self) -> io::Result<()> {
         unsafe {

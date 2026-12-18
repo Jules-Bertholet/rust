@@ -24,6 +24,7 @@ cfg_select! {
         target_os = "solaris",
         target_os = "vita",
         target_os = "nuttx",
+        target_os = "cosmopolitan",
     ) => {
         mod arc4random;
         pub use arc4random::fill_bytes;

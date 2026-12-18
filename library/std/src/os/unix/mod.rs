@@ -42,6 +42,8 @@ mod platform {
     pub use crate::os::aix::*;
     #[cfg(target_os = "android")]
     pub use crate::os::android::*;
+    #[cfg(target_os = "cosmopolitan")]
+    pub use crate::os::cosmopolitan::*;
     #[cfg(target_os = "cygwin")]
     pub use crate::os::cygwin::*;
     #[cfg(target_vendor = "apple")]

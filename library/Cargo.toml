@@ -89,4 +89,4 @@ rustc-std-workspace-std = { path = 'rustc-std-workspace-std' }
 # See comments in `library/windows-sys/Cargo.toml` for why this is patched
 windows-sys = { path = 'windows-sys' }
 
-libc = { path = "../../libc" }
+libc = { path = "/home/julesbertholet/git/libc" }
