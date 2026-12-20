@@ -1207,7 +1207,7 @@ fn signal_string(signal: i32) -> Option<&'static str> {
         libc::SIGPROF => "SIGPROF",
         #[cfg(not(any(target_os = "l4re", target_os = "rtems")))]
         libc::SIGWINCH => "SIGWINCH",
-        #[cfg(not(any(target_os = "haiku", target_os = "l4re")))]
+        #[cfg(not(any(target_os = "cosmo", target_os = "haiku", target_os = "l4re")))]
         libc::SIGIO => "SIGIO",
         #[cfg(target_os = "haiku")]
         libc::SIGPOLL => "SIGPOLL",

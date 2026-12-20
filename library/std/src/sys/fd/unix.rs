@@ -578,6 +578,7 @@ impl FileDesc {
                 target_os = "qnx",
                 target_os = "wasi",
                 target_os = "web",
+                target_os = "cosmo",
             ) => unsafe {
                 // These targets either do not have the ioctl (e.g. newlib, Solarish),
                 // or we prefer fcntl (e.g. on Linux, the ioctl does not work on O_PATH FDs, but

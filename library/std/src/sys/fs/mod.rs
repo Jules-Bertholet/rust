@@ -16,8 +16,10 @@ cfg_select! {
         pub use unix::chroot;
         #[cfg(not(any(target_os = "wasi", target_os = "web")))]
         pub(crate) use unix::debug_assert_fd_is_open;
+        #[cfg(not(any(target_os = "cosmo", target_os = "wasi", target_os = "web")))]
+        pub use unix::mkfifo;
         #[cfg(not(any(target_os = "wasi", target_os = "web")))]
-        pub use unix::{chown, fchown, lchown, mkfifo};
+        pub use unix::{chown, fchown, lchown};
     }
     target_os = "windows" => {
         mod windows;

@@ -17,8 +17,8 @@ pub(crate) fn target() -> Target {
             description: Some("x86_64 Cosmopolitan libc".into()),
             tier: Some(3),
             host_tools: Some(false),
-            std: Some(false),
-            standard_library_support: StdSupport::from_crate(StdCrate::Alloc),
+            std: Some(true),
+            standard_library_support: StdSupport::from_crate(StdCrate::Std),
         },
         pointer_width: 64,
         data_layout:

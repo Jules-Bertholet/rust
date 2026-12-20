@@ -78,13 +78,15 @@ impl UnixListener {
             let inner = Socket::new(libc::AF_UNIX, libc::SOCK_STREAM)?;
             let (addr, len) = sockaddr_un(path.as_ref())?;
 
-            const backlog: core::ffi::c_int = cfg_select! {
+            cfg_select! {
                 any(
                     target_os = "windows",
                     target_os = "redox",
                     target_os = "espidf",
                     target_os = "horizon"
-                ) => 128,
+                ) => {
+                    const backlog: core::ffi::c_int = 128;
+                }
                 any(
                     // Silently capped to `/proc/sys/net/core/somaxconn`.
                     target_os = "linux",
@@ -94,9 +96,14 @@ impl UnixListener {
                     target_os = "openbsd",
                     // Silently capped to the default 128.
                     target_vendor = "apple",
-                ) => -1,
-                _ => libc::SOMAXCONN,
-            };
+                ) => {
+                    const backlog: core::ffi::c_int = -1;
+                }
+                // `SOMAXCONN` is not a const on `target_os = "cosmo"`
+                _ => {
+                    use libc::SOMAXCONN as backlog;
+                }
+            }
 
             cvt(libc::bind(inner.as_inner().as_raw_fd(), (&raw const addr) as *const _, len as _))?;
             cvt(libc::listen(inner.as_inner().as_raw_fd(), backlog))?;

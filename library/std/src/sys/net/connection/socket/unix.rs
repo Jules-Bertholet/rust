@@ -665,7 +665,7 @@ impl Socket {
 
     pub fn set_nonblocking(&self, nonblocking: bool) -> io::Result<()> {
         cfg_select! {
-            any(target_os = "solaris", target_os = "illumos") => {
+            any(target_os = "cosmo", target_os = "solaris", target_os = "illumos") => {
                 // FIONBIO is inadequate for sockets on illumos/Solaris, so use the
                 // fcntl(F_[GS]ETFL)-based method provided by FileDesc instead.
                 self.0.set_nonblocking(nonblocking)

@@ -59,7 +59,8 @@ impl fmt::Debug for SystemTime {
 #[cfg(target_vendor = "apple")]
 pub(crate) const CLOCK_ID: libc::clockid_t = libc::CLOCK_UPTIME_RAW;
 #[cfg(not(target_vendor = "apple"))]
-pub(crate) const CLOCK_ID: libc::clockid_t = libc::CLOCK_MONOTONIC;
+// `CLOCK_MONOTONIC` is not a const on `target_os = "cosmo"`
+pub(crate) use libc::CLOCK_MONOTONIC as CLOCK_ID;
 
 pub fn now() -> Instant {
     // https://pubs.opengroup.org/onlinepubs/9799919799/functions/clock_getres.html

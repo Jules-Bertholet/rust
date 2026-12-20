@@ -1367,6 +1367,7 @@ pub fn chroot<P: AsRef<Path>>(dir: P) -> io::Result<()> {
 /// # Ok(())
 /// # }
 /// ```
+#[cfg(not(target_os = "cosmo"))]
 #[unstable(feature = "unix_mkfifo", issue = "139324")]
 #[rustdoc_skip_body]
 pub fn mkfifo<P: AsRef<Path>>(path: P, permissions: Permissions) -> io::Result<()> {

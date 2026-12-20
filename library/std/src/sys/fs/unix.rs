@@ -567,7 +567,8 @@ impl FileAttr {
     target_os = "aix",
     target_os = "wasi",
     target_os = "web",
-    target_os = "l4re"
+    target_os = "l4re",
+    target_os = "cosmo",
 )))]
 impl FileAttr {
     #[cfg(not(any(
@@ -694,6 +695,7 @@ impl FileAttr {
 }
 
 #[cfg(any(
+    target_os = "cosmo",
     target_os = "nto",
     target_os = "qnx",
     target_os = "wasi",
@@ -2523,7 +2525,7 @@ pub fn chroot(dir: &Path) -> io::Result<()> {
     Err(io::const_error!(io::ErrorKind::Unsupported, "chroot not supported by vxworks"))
 }
 
-#[cfg(not(any(target_os = "wasi", target_os = "web")))]
+#[cfg(not(any(target_os = "cosmo", target_os = "wasi", target_os = "web")))]
 pub fn mkfifo(path: &Path, mode: u32) -> io::Result<()> {
     run_path_with_cstr(path, &|path| {
         cvt(unsafe { libc::mkfifo(path.as_ptr(), mode.try_into().unwrap()) }).map(|_| ())

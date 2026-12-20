@@ -68,7 +68,7 @@ impl Condvar {
         #[cfg(target_os = "cygwin")]
         let dur = Duration::min(dur, Duration::from_secs(1000 * 365 * 86400));
 
-        let timeout = Timespec::now(Self::CLOCK).checked_add_duration(&dur);
+        let timeout = Timespec::now(CONDVAR_CLOCK).checked_add_duration(&dur);
 
         #[cfg(not(any(target_os = "nto", target_os = "qnx")))]
         let timeout = timeout.and_then(|t| t.to_timespec()).unwrap_or(TIMESPEC_MAX);
@@ -146,7 +146,6 @@ impl Condvar {
 )))]
 impl Condvar {
     pub const PRECISE_TIMEOUT: bool = true;
-    const CLOCK: libc::clockid_t = libc::CLOCK_MONOTONIC;
 
     /// # Safety
     /// May only be called once per instance of `Self`.
@@ -170,7 +169,7 @@ impl Condvar {
             let r = libc::pthread_condattr_init(attr.get());
             assert_eq!(r, 0);
             let attr = AttrGuard(attr);
-            let r = libc::pthread_condattr_setclock(attr.0.get(), Self::CLOCK);
+            let r = libc::pthread_condattr_setclock(attr.0.get(), CONDVAR_CLOCK);
             assert_eq!(r, 0);
             let r = libc::pthread_cond_init(self.as_ref().raw(), attr.0.get());
             assert_eq!(r, 0);
@@ -203,7 +202,6 @@ impl Condvar {
 ))]
 impl Condvar {
     pub const PRECISE_TIMEOUT: bool = false;
-    const CLOCK: libc::clockid_t = libc::CLOCK_REALTIME;
 
     /// # Safety
     /// May only be called once per instance of `Self`.
@@ -216,6 +214,26 @@ impl Condvar {
             let r = unsafe { libc::pthread_cond_init(self.as_ref().raw(), crate::ptr::null()) };
             assert_eq!(r, 0);
         }
+    }
+}
+
+cfg_select! {
+    target_vendor = "apple" => {}
+
+    any(
+        target_os = "android",
+        target_os = "espidf",
+        target_os = "horizon",
+        target_os = "l4re",
+        target_os = "redox",
+        target_os = "teeos",
+    ) => {
+        use libc::CLOCK_REALTIME as CONDVAR_CLOCK;
+    }
+
+    _ => {
+        // `CLOCK_MONOTONIC` is not a const on `target_os = "cosmo"`
+        use libc::CLOCK_MONOTONIC as CONDVAR_CLOCK;
     }
 }
 
