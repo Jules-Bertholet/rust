@@ -84,6 +84,7 @@ cfg_select! {
         target_os = "nto",
         target_os = "qnx",
         target_os = "nuttx",
+        target_os = "cosmo",
         target_vendor = "apple",
     ) => {
         use c::{IPV6_JOIN_GROUP as IPV6_ADD_MEMBERSHIP, IPV6_LEAVE_GROUP as IPV6_DROP_MEMBERSHIP};
@@ -242,7 +243,8 @@ unsafe fn socket_addr_from_c(
                 *(storage as *const _ as *const c::sockaddr_in)
             })))
         }
-        c::AF_INET6 => {
+        // `AF_INET6` is not a const on `target_env = "cosmo"`
+        af if af == c::AF_INET6 => {
             assert!(len >= size_of::<c::sockaddr_in6>());
             Ok(SocketAddr::V6(socket_addr_v6_from_c(unsafe {
                 *(storage as *const _ as *const c::sockaddr_in6)

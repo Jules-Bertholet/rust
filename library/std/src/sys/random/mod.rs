@@ -14,6 +14,7 @@ cfg_select! {
         // Others, in alphabetical ordering.
     }
     any(
+        target_os = "cosmo",
         target_os = "dragonfly",
         target_os = "freebsd",
         target_os = "haiku",

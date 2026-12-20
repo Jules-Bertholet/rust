@@ -21,9 +21,7 @@ and flat x86 binary.
 
 This target is cross-compiled. It needs
 [`aarch64-unknown-cosmo-cc`/`x86_64-unknown-cosmo-cc`][Cosmopolitan toolchain]
-as linker (currently targeting version 5.x). There is not yet support for `std`.
-There is currently no default allocator, but it's possible to use `alloc` by
-supplying an allocator.
+as linker (currently targeting version 5.x). `std` is supported.
 
 The `target_os` of the target is `cosmo`. It is `unix`.
 
@@ -35,8 +33,8 @@ shipped with the Cosmopolitan toolchain; however, this may change in the future.
 
 Rust does not yet ship pre-compiled artifacts for this target. To compile for
 this target, you will either need to build Rust with the target enabled (see
-"Building the target" above), or build your own copy of `core` by using
-`build-std` or similar.
+"Building the target" above), or build your own copy of the standard library by
+using `build-std` or similar.
 
 ## Testing
 

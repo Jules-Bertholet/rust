@@ -405,6 +405,24 @@ pub fn current_exe() -> io::Result<PathBuf> {
     if !path.is_absolute() { getcwd().map(|cwd| cwd.join(path)) } else { Ok(path) }
 }
 
+#[cfg(target_os = "cosmo")]
+pub fn current_exe() -> io::Result<PathBuf> {
+    use crate::os::unix::ffi::OsStrExt;
+
+    const ERROR: io::Result<PathBuf> =
+        Err(io::const_error!(io::ErrorKind::NotFound, "an executable path was not found"));
+
+    let c_name = unsafe {
+        let ptr = libc::GetProgramExecutableName();
+        if ptr.is_null() {
+            return ERROR;
+        }
+        CStr::from_ptr(ptr)
+    };
+
+    if c_name.is_empty() { ERROR } else { Ok(OsStr::from_bytes(c_name.to_bytes()).into()) }
+}
+
 #[cfg(target_vendor = "apple")]
 fn darwin_temp_dir() -> PathBuf {
     crate::sys::pal::conf::confstr(libc::_CS_DARWIN_USER_TEMP_DIR, Some(64))
@@ -416,6 +434,7 @@ fn darwin_temp_dir() -> PathBuf {
         })
 }
 
+#[cfg(not(target_os = "cosmo"))]
 pub fn temp_dir() -> PathBuf {
     crate::env::var_os("TMPDIR").map(PathBuf::from).unwrap_or_else(|| {
         cfg_select! {
@@ -424,6 +443,12 @@ pub fn temp_dir() -> PathBuf {
             _ => PathBuf::from("/tmp"),
         }
     })
+}
+
+#[cfg(target_os = "cosmo")]
+pub fn temp_dir() -> PathBuf {
+    let dir_ptr = unsafe { CStr::from_ptr(libc::__get_tmpdir()) };
+    OsStr::from_bytes(dir_ptr.to_bytes()).into()
 }
 
 pub fn home_dir() -> Option<PathBuf> {
